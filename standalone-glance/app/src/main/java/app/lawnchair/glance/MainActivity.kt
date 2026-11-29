@@ -53,7 +53,7 @@ class MainActivity : Activity() {
 
     private fun buildScreen() {
         val scroll = ScrollView(this).apply {
-            fillViewport = true
+            setFillViewport(true)
             setBackgroundColor(0xFF101318.toInt())
         }
         val root = LinearLayout(this).apply {
