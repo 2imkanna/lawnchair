@@ -1,30 +1,38 @@
 # Lawnchair Glance
 
-An experimental standalone Android app based on the Smartspace/At a Glance work in Lawnchair.
+An experimental standalone Android app inspired by Lawnchair's Smartspace / At a Glance implementation.
 
 ## Goals
 
 - Run independently of Lawnchair Launcher.
-- Keep Smartspacer integration out of the app.
+- Keep Smartspacer integration out of this app.
 - Rebuild data sources against Android APIs instead of depending on Launcher internals.
-- Start with a small, buildable Android application shell.
+- Keep the first release lightweight and permission-conscious.
 
 ## Current status
 
-The initial application scaffold is in place. The current screen is a placeholder. No Smartspace UI, data providers, widget, or Smartspacer SDK has been ported into this app yet.
+- Standalone Android application shell.
+- Live local date and time, formatted using the device locale and 12/24-hour preference.
+- Battery percentage and charging state from Android's sticky battery broadcast.
+- Screen refreshes while visible when time, date, timezone, or battery state changes.
+- No home-screen widget, launcher dependency, root access, Accessibility Service, or Smartspacer SDK.
+
+The app currently uses native Android Views. Smartspace cards and the original Lawnchair model classes have not yet been ported.
 
 ## Build
 
-From the repository root, using the repository Gradle wrapper:
+From the repository root:
 
 ```bash
 ./gradlew -p standalone-glance :app:assembleDebug
 ```
 
-Requirements: JDK 17 and Android SDK Platform 36.
+Requirements: JDK 21 and Android SDK Platform 36.
 
-## Planned modules
+## Planned work
 
-- UI: cards, typography, layout, transitions.
-- Data: calendar, weather, battery, media, date/time.
-- Settings: source toggles, permissions, formatting.
+1. Port the reusable Smartspace card presentation and model concepts.
+2. Add calendar events with an explicit runtime permission flow.
+3. Add media session information.
+4. Add optional weather provider support.
+5. Add per-card settings and visual customization.
